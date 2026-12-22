@@ -4,6 +4,6 @@
     "build": "sponsorkit -w 800 --dir . --force"
   },
   "dependencies": {
-    "sponsorkit": "^18.0.0"
+    "sponsorkit": "^19.0.0"
   }
 }
