@@ -10,11 +10,19 @@ on:
 permissions:
   contents: write
 
+# A newer run replaces the one in progress, so two runs never push at once
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   update-sponsors:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Use the branch tip, not the commit that triggered the run
+          ref: ${{ github.ref_name }}
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
